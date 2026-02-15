@@ -25,11 +25,11 @@ export default function CancellationPage() {
                 </p>
                 <ol className="list-decimal list-inside text-gray-300 mt-2 space-y-2">
                     <li>Go to the App Settings.</li>
-                    <li>Select "Manage Subscription".</li>
-                    <li>Click on "Cancel Subscription" and confirm.</li>
+                    <li>Select &quot;Manage Subscription&quot;.</li>
+                    <li>Click on &quot;Cancel Subscription&quot; and confirm.</li>
                 </ol>
                 <p className="text-gray-300 mt-4">
-                    For website purchases, navigate to your Dashboard > Settings > Billing.
+                    For website purchases, navigate to your Dashboard &gt; Settings &gt; Billing.
                 </p>
             </section>
 

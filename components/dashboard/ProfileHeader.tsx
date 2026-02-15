@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import { calculateAge } from '@/lib/utils';
 import CompletionBar from './CompletionBar';
 import { Pencil, MapPin, CheckCircle } from 'lucide-react';
@@ -23,9 +24,11 @@ export default function ProfileHeader({ user }: { user: User }) {
 
             {/* Avatar */}
             <div className="relative z-10 w-32 h-32 rounded-full border-4 border-[#1e1e2f] shadow-lg bg-gray-700 overflow-hidden shrink-0">
-                <img
+                <Image
                     src={user.images[0]}
                     alt={user.name}
+                    width={128}
+                    height={128}
                     className="w-full h-full object-cover"
                 />
                 {user.isVerified && (

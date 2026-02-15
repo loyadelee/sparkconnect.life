@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Video, Mic, MicOff, VideoOff, PhoneOff, Shield, AlertTriangle } from 'lucide-react';
@@ -68,10 +69,15 @@ export default function VideoCallScreen() {
                         key="active"
                         className="absolute inset-0 w-full h-full"
                     >
-                        {/* Remote Video (Placeholder) */}
-                        <div className="w-full h-full bg-gray-800 flex items-center justify-center">
-                            <img src="/placeholder-user-1.jpg" alt="Remote" className="w-full h-full object-cover opacity-60" />
-                            <span className="absolute text-white/50 text-xl font-bold">Remote User Video</span>
+                        {/* Remote User (Main View) */}
+                        <div className="absolute inset-0">
+                            <Image
+                                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&h=1200&fit=crop"
+                                alt="Remote User"
+                                fill
+                                className="w-full h-full object-cover"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
                         </div>
 
                         {/* Local Video (PiP) */}

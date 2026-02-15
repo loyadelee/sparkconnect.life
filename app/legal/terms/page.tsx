@@ -7,7 +7,7 @@ export default function TermsPage() {
             <section className="mb-8">
                 <h2 className="text-xl font-bold text-white mb-4">1. Acceptance of Terms</h2>
                 <p className="text-gray-300">
-                    By accessing or using SparkConnect ("the App"), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the App.
+                    By accessing or using SparkConnect (&quot;the App&quot;), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the App.
                 </p>
             </section>
 

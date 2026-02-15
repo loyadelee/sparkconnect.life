@@ -1,9 +1,44 @@
 'use client';
 import { useState } from 'react';
-import { Check, Star, Zap, Shield } from 'lucide-react';
+import { Check, Star, Zap, Shield, Loader2 } from 'lucide-react';
+import { STRIPE_PLANS } from '@/lib/stripe-config';
 
 export default function SubscriptionPage() {
     const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
+    const [loading, setLoading] = useState<string | null>(null);
+
+    const handleCheckout = async (planName: string, priceId: string) => {
+        if (!priceId || priceId.includes('placeholder')) {
+            alert('Stripe Price IDs are not configured. Please check lib/stripe-config.ts');
+            return;
+        }
+
+        setLoading(planName);
+
+        try {
+            const response = await fetch('/api/stripe/checkout', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    priceId,
+                    userId: 'mock_user_' + Math.floor(Math.random() * 1000), // Mock User ID
+                    userEmail: 'user@example.com' // Mock Email
+                }),
+            });
+
+            const data = await response.json();
+            if (data.url) {
+                window.location.href = data.url;
+            } else {
+                alert('Failed to start checkout');
+                setLoading(null);
+            }
+        } catch (error) {
+            console.error(error);
+            alert('Something went wrong');
+            setLoading(null);
+        }
+    };
 
     const plans = [
         {
@@ -18,11 +53,12 @@ export default function SubscriptionPage() {
             ],
             cta: 'Current Plan',
             isPrimary: false,
-            icon: <Star className="w-6 h-6 text-gray-400" />
+            icon: <Star className="w-6 h-6 text-gray-400" />,
+            priceId: null
         },
         {
             name: 'Basic',
-            price: billingCycle === 'monthly' ? '$29.99' : '$19.99', // Example discount for yearly
+            price: billingCycle === 'monthly' ? '$29.99' : '$19.99',
             period: '/month',
             features: [
                 'Unlimited Swipes',
@@ -34,11 +70,12 @@ export default function SubscriptionPage() {
             cta: 'Upgrade to Basic',
             isPrimary: false,
             highlight: false,
-            icon: <Zap className="w-6 h-6 text-blue-400" />
+            icon: <Zap className="w-6 h-6 text-blue-400" />,
+            priceId: billingCycle === 'monthly' ? STRIPE_PLANS.BASIC.priceIdMonthly : STRIPE_PLANS.BASIC.priceIdYearly
         },
         {
             name: 'Premium',
-            price: billingCycle === 'monthly' ? '$49.99' : '$39.99', // Example discount for yearly
+            price: billingCycle === 'monthly' ? '$49.99' : '$39.99',
             period: '/month',
             features: [
                 'Everything in Basic',
@@ -51,7 +88,8 @@ export default function SubscriptionPage() {
             cta: 'Get Premium',
             isPrimary: true,
             highlight: true,
-            icon: <Shield className="w-6 h-6 text-[#ff6b6b]" />
+            icon: <Shield className="w-6 h-6 text-[#ff6b6b]" />,
+            priceId: billingCycle === 'monthly' ? STRIPE_PLANS.PREMIUM.priceIdMonthly : STRIPE_PLANS.PREMIUM.priceIdYearly
         }
     ];
 
@@ -112,12 +150,19 @@ export default function SubscriptionPage() {
                         </ul>
 
                         <button
-                            className={`w-full py-3 rounded-xl font-bold transition-all ${plan.highlight
+                            disabled={!plan.priceId || loading === plan.name}
+                            onClick={() => plan.priceId && handleCheckout(plan.name, plan.priceId)}
+                            className={`w-full py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2 ${plan.highlight
                                 ? 'bg-gradient-to-r from-[--color-primary] to-[#ff8787] text-white hover:shadow-lg hover:shadow-red-500/40'
                                 : 'bg-[#2d2d44] text-white hover:bg-[#3d3d5c]'
-                                }`}
+                                } ${(!plan.priceId && plan.name !== 'Free') ? 'opacity-50 cursor-not-allowed' : ''}`}
                         >
-                            {plan.cta}
+                            {loading === plan.name ? (
+                                <>
+                                    <Loader2 className="animate-spin" size={20} />
+                                    Processing...
+                                </>
+                            ) : plan.cta}
                         </button>
                     </div>
                 ))}

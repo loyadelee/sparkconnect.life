@@ -1,12 +1,12 @@
 export const STRIPE_PLANS = {
     BASIC: {
         name: 'Basic',
-        priceIdMonthly: 'price_basic_monthly_placeholder', // REPLACE THIS
-        priceIdYearly: 'price_basic_yearly_placeholder',   // REPLACE THIS
+        priceIdMonthly: 'price_1T1DAZLE8DuSYcGnT4LGXEBK',
+        priceIdYearly: 'price_1T1DAZLE8DuSYcGnT4LGXEBK',   // Using monthly ID as fallback
     },
     PREMIUM: {
         name: 'Premium',
-        priceIdMonthly: 'price_premium_monthly_placeholder', // REPLACE THIS
-        priceIdYearly: 'price_premium_yearly_placeholder',   // REPLACE THIS
+        priceIdMonthly: 'price_1T1DAZLE8DuSYcGnK1gGXYZK',
+        priceIdYearly: 'price_1T1DAZLE8DuSYcGnK1gGXYZK',   // Using monthly ID as fallback
     }
 };
